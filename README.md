@@ -4,7 +4,7 @@ Static site built from Design Components (`*.dc.html`). No build step.
 
 ## Pages
 - `/` → Home.dc.html
-- `/climate-resilience`, `/integrated-development`, `/for-developers`, `/learn-more` (Process.dc.html), `/about`, `/contact`
+- `/climate-resilience`, `/integrated-development`, `/for-developers`, `/compare` (Compare.dc.html), `/learn-more` (Process.dc.html), `/about`, `/contact`
 
 Old Webflow URLs (`/climate-resillience`, `/intergrated-development`) redirect permanently.
 

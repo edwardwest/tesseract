@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Compare: a new steel home vs. a used home | Tesseract</title>
+<meta name="description" content="See where building a new Tesseract steel home costs less than buying a used home of the same size, with every cost line shown.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="_ds/tesseract-design-system-c0df645b-809a-456b-ad05-5fe17287e5fc/styles.css">
+<style>
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:#fff}a:hover{color:#d8d8d8}
+button{font-family:inherit;cursor:pointer}
+input[type=range]{accent-color:#fff;width:100%}
+h1,h2,h3,p{margin:0}
+</style>
+</helmet>
+<div style="background: #000000; color: #ffffff; font-size: 17px; line-height: 1.42">
+
+<dc-import name="SiteHeader" theme="overlay" hint-size="100%,47px"></dc-import>
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 128px 0 72px max(24px, calc((100% - 1200px) / 2))">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-right: 32px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #8a897e">COMPARE</div>
+<h1 style="font-size: clamp(38px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance">Build your new home in steel.</h1>
+<p style="font-size: 24px; line-height: 1.3; font-weight: 500; color: #ffffff; max-width: 520px">Building a new steel home can cost less than buying a used home.</p>
+<p style="font-size: 16px; color: #a3a29a; max-width: 520px">Every figure comes from single-family homes sold in San Mateo and Santa Clara counties, November 2025 through November 2026.</p>
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 520px">
+<div style="display: flex; align-items: center; gap: 16px; background: #302d28; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px 18px"><img src="assets/site/icon-resilient.svg" alt="" aria-hidden="true" style="width: 36px; height: 36px"><span style="font-weight: 700">Steel framing adds no fuel to a fire.</span></div>
+<div style="display: flex; align-items: center; gap: 16px; background: #302d28; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px 18px"><img src="assets/site/icon-stopwatch.svg" alt="" aria-hidden="true" style="width: 36px; height: 36px"><span style="font-weight: 700">Assembled in about 12 weeks after permits.</span></div>
+</div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; position: relative">
+<img src="assets/site/home-hero.jpg" alt="Tesseract steel-frame pavilion home among pines" style="display: block; width: 100%; height: clamp(280px, 42vw, 540px); object-fit: cover; border-radius: 24px 0 0 24px; background: #1c1c15">
+<img src="assets/logo/tesseract-mark.png" alt="" aria-hidden="true" style="position: absolute; left: -32px; top: 50%; width: 64px; height: 64px; margin-top: -32px">
+</div>
+</header>
+
+<main id="compare" style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 2.5vw, 32px); display: flex; flex-direction: column; gap: 32px">
+<div role="tablist" aria-label="Comparison" style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="min-height: 48px; padding: 0 24px; font-size: 15px; font-weight: 500; border-radius: 4px; border: 2px solid #ffffff; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ isUsed }}" hint-placeholder-val="{{ true }}">
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 28px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<label for="budget" style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #a3a29a">YOUR TOTAL BUDGET</label>
+<div style="font-size: clamp(34px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05">{{ budgetLabel }}</div>
+<input id="budget" type="range" min="2" max="6" step="0.05" value="{{ budget }}" onChange="{{ setBudget }}" style="height: 44px">
+</div>
+<p style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #a3a29a">Land, the new home at {{ psfLabel }} per sq ft, site work, a 10% contingency and 12 months of carrying costs. The home price includes design, entitlements, permit fees and utility connections.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-size: 34px; line-height: 1.15; letter-spacing: -0.01em">{{ winLabel }} where new steel costs less than used.</h2>
+<sc-for list="{{ areas }}" as="a" hint-placeholder-count="3">
+<button onClick="{{ a.pick }}" aria-pressed="{{ a.on }}" style="text-align: left; color: #ffffff; background: {{ a.bg }}; border: 1px solid {{ a.border }}; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 22px; font-weight: 700">{{ a.city }} <span style="color: #a3a29a; font-weight: 400">{{ a.zip }}</span></span>
+<span style="font-size: 17px; font-weight: 500; color: {{ a.statusColor }}; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{ a.dot }}"></span>{{ a.status }}</span>
+<span style="font-size: 14px; color: #a3a29a">{{ a.sub }}</span>
+</button>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 12px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #8a897e">BUILDABLE, NOT CHEAPER THAN USED · 32 AREAS</div>
+<p style="font-size: 14px; color: #a3a29a">Belmont 94002 · San Carlos 94070 · Menlo Park 94025 · Cupertino 95014 · Los Gatos 95032 · Mountain View 94041 · Sunnyvale 94087 and 25 more</p>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #8a897e; padding-top: 8px">ABOVE THIS BUDGET · 8 AREAS</div>
+<p style="font-size: 14px; color: #a3a29a">Palo Alto 94301 · Los Altos 94022 · Los Altos 94024 · Menlo Park 94025 (Las Lomitas) and 4 more</p>
+</div>
+</div>
+
+<div style="flex: 999 1 520px; min-width: 0; background: #1c1c15; border: 1px solid rgba(255,255,255,0.26); border-radius: 12px; padding: clamp(18px, 3vw, 32px); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="font-size: 31px; line-height: 1.15">{{ sel.city }} {{ sel.zip }}</h3>
+<p style="font-size: 15px; color: #a3a29a">{{ sel.district }} · {{ sel.sfLabel }} sq ft home</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div><div style="font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; line-height: 1.05">{{ sel.total }}</div><div style="font-size: 14px; color: #a3a29a; padding-top: 6px">All in, new steel home</div></div>
+<div><div style="font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; line-height: 1.05">{{ sel.used }}</div><div style="font-size: 14px; color: #a3a29a; padding-top: 6px">Used home, same size, sells for</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #a3a29a">New steel home</div>
+<div style="display: flex; height: 36px">
+<div style="display: flex; width: {{ sel.newW }}; border-radius: 4px; overflow: hidden">
+<sc-for list="{{ sel.parts }}" as="p" hint-placeholder-count="6"><div style="width: {{ p.w }}; background: {{ p.color }}; opacity: {{ p.op }}"></div></sc-for>
+</div>
+<sc-if value="{{ sel.win }}" hint-placeholder-val="{{ true }}"><div style="width: {{ sel.gapW }}; margin-left: 4px; box-sizing: border-box; border: 2px dashed {{ save }}; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: {{ save }}; white-space: nowrap; overflow: hidden">{{ sel.gapLabel }}</div></sc-if>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #a3a29a">Used home, same size</div>
+<div style="height: 36px; width: {{ sel.usedW }}; border-radius: 4px; background: #4d4842"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: #a3a29a">
+<span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #d8d8d8; margin-right: 8px"></span>Land</span>
+<span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: {{ build }}; margin-right: 8px"></span>Construction</span>
+<span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: {{ carry }}; margin-right: 8px"></span>Carrying costs</span>
+<span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; box-sizing: border-box; border: 2px dashed {{ save }}; margin-right: 8px"></span>Savings</span>
+</div>
+</div>
+<p style="font-size: 20px; font-weight: 700">{{ sel.v1 }}<span style="color: {{ sel.vColor }}">{{ sel.v2 }}</span>{{ sel.v3 }}</p>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ sel.parts }}" as="p" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.16); font-size: 15px">
+<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 2px; background: {{ p.color }}; opacity: {{ p.op }}"></span>
+<span style="flex: 1; color: #d8d8d8">{{ p.label }}</span>
+<span style="font-weight: 500">{{ p.value }}</span>
+</div>
+</sc-for>
+</div>
+<p style="font-size: 14px; color: #a3a29a">Area medians, not a quote. Your lot comes first: Tim finds it, on or off market, then the numbers are rerun on that parcel.</p>
+<a href="#parcel" style="align-self: flex-start; text-decoration: none; background: #ffffff; color: #000000; font-size: 14px; font-weight: 500; padding: 14px 32px; border-radius: 4px">Run the numbers on a parcel</a>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isWood }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="font-size: 34px; line-height: 1.15; letter-spacing: -0.01em; max-width: 760px">Building new either way? Steel against a wood frame, line by line.</h2>
+<div style="overflow-x: auto; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px">
+<thead><tr style="text-align: left; font-size: 13px; letter-spacing: 0.18em; color: #a3a29a"><th style="padding: 18px 22px"></th><th style="padding: 18px 22px">TESSERACT STEEL</th><th style="padding: 18px 22px">WOOD FRAME</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid rgba(255,255,255,0.16)"><th scope="row" style="text-align: left; padding: 18px 22px">Fire</th><td style="padding: 18px 22px"><span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: {{ save }}; margin-right: 10px"></span>Frame adds no fuel</td><td style="padding: 18px 22px; color: #a3a29a">Frame is combustible</td></tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.16)"><th scope="row" style="text-align: left; padding: 18px 22px">Wind</th><td style="padding: 18px 22px"><span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: {{ save }}; margin-right: 10px"></span>Engineered for winds over 150 mph, per structural reports on completed builds</td><td style="padding: 18px 22px; color: #a3a29a">Varies by design</td></tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.16)"><th scope="row" style="text-align: left; padding: 18px 22px">Rot and termites</th><td style="padding: 18px 22px"><span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: {{ save }}; margin-right: 10px"></span>Does not rot, warp or feed termites</td><td style="padding: 18px 22px; color: #a3a29a">Needs treatment and upkeep</td></tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.16)"><th scope="row" style="text-align: left; padding: 18px 22px">Site waste</th><td style="padding: 18px 22px"><span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: {{ save }}; margin-right: 10px"></span>About 1–2% with prefabricated framing</td><td style="padding: 18px 22px; color: #a3a29a">About 10–15% with stick framing</td></tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.16)"><th scope="row" style="text-align: left; padding: 18px 22px">Embodied carbon</th><td style="padding: 18px 22px; color: #a3a29a">Roughly 5–25% higher across the whole house</td><td style="padding: 18px 22px"><span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: {{ save }}; margin-right: 10px"></span>Lower. Wood wins this line.</td></tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.16)"><th scope="row" style="text-align: left; padding: 18px 22px">End of life</th><td style="padding: 18px 22px"><span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: {{ save }}; margin-right: 10px"></span>Readily recovered and recycled</td><td style="padding: 18px 22px; color: #a3a29a">Often landfilled or burned</td></tr>
+<tr style="border-top: 1px solid rgba(255,255,255,0.16)"><th scope="row" style="text-align: left; padding: 18px 22px">Insurance</th><td style="padding: 18px 22px">[PREMIUM COMPARISON]</td><td style="padding: 18px 22px; color: #a3a29a">[PREMIUM COMPARISON]</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size: 14px; color: #a3a29a; max-width: 760px"><span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: {{ save }}; margin-right: 10px"></span>marks the stronger material on each line. Embodied carbon and waste ranges are typical published values, not a Tesseract life-cycle assessment. Foundations, insulation, windows and finishes are the same in both houses and dominate the totals.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ isRebuild }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-size: 34px; line-height: 1.15; letter-spacing: -0.01em">You already own the lot. Rebuild it in steel.</h2>
+<p style="color: #d8d8d8">For the Palisades and Altadena. Land drops out of the math, so the comparison is the house itself.</p>
+<div role="group" aria-label="Home size" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ sizes }}" as="z" hint-placeholder-count="5">
+<button onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="min-height: 44px; padding: 0 18px; font-size: 14px; font-weight: 500; border-radius: 4px; border: 1px solid rgba(255,255,255,0.26); background: {{ z.bg }}; color: {{ z.fg }}">{{ z.label }}</button>
+</sc-for>
+</div>
+<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #a3a29a">CONVENTIONAL WOOD REBUILD</div>
+<div style="font-size: 22px; font-weight: 700">[LOCAL COST PER SQ FT]</div>
+<p style="font-size: 14px; color: #a3a29a">To come from contractor estimates in each burn area.</p>
+</div>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; background: #1c1c15; border: 1px solid rgba(255,255,255,0.26); border-radius: 12px; padding: clamp(18px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px">
+<div><div style="font-size: 52px; font-weight: 700; line-height: 1.05">{{ rb.total }}</div><div style="font-size: 14px; color: #a3a29a; padding-top: 6px">All in, {{ rb.sfLabel }} sq ft steel home on your lot</div></div>
+<div style="display: flex; height: 36px; border-radius: 4px; overflow: hidden">
+<sc-for list="{{ rb.parts }}" as="p" hint-placeholder-count="5"><div style="width: {{ p.w }}; background: {{ p.color }}; opacity: {{ p.op }}"></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ rb.parts }}" as="p" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.16); font-size: 15px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 2px; background: {{ p.color }}; opacity: {{ p.op }}"></span><span style="flex: 1; color: #d8d8d8">{{ p.label }}</span><span style="font-weight: 500">{{ p.value }}</span></div>
+</sc-for>
+</div>
+<p style="font-size: 14px; color: #a3a29a">Site work assumes a cleared lot and is confirmed per parcel. Assembly takes about 12 weeks after permits.</p>
+<a href="#parcel" style="align-self: flex-start; text-decoration: none; background: #ffffff; color: #000000; font-size: 14px; font-weight: 500; padding: 14px 32px; border-radius: 4px">Price my lot</a>
+</div>
+</section>
+</sc-if>
+</main>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<h2 style="font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -0.01em; max-width: 820px; text-wrap: balance">Steel framed homes resist fire, earthquakes and rot.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px">Fire</h3><p style="color: #a3a29a">Steel framing adds no fuel to a fire. Paired with a defensible perimeter and optional active suppression, the home is built for fire country.</p></div>
+<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px">Earthquake and wind</h3><p style="color: #a3a29a">A structural steel frame designed for earthquake safety and engineered for winds over 150 mph, per the structural reports on homes built so far.</p></div>
+<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-size: 26px">Time</h3><p style="color: #a3a29a">Steel does not rot, warp or feed termites. Every corner stays square, and assembly takes about 12 weeks after permits.</p></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<img src="assets/site/compare-courtyard.jpg" alt="Courtyard garden between two wings of a Tesseract home" style="width: 100%; height: 300px; object-fit: cover; border-radius: 12px; background: #1c1c15">
+<img src="assets/site/compare-kitchen.jpg" alt="Kitchen and living room of a Tesseract home" style="width: 100%; height: 300px; object-fit: cover; border-radius: 12px; background: #1c1c15">
+<img src="assets/site/compare-dining.jpg" alt="Dining room with a full-height window wall in a Tesseract home" style="width: 100%; height: 300px; object-fit: cover; border-radius: 12px; background: #1c1c15">
+</div>
+</section>
+
+<section id="parcel" style="margin-top: 112px; background: linear-gradient(135deg, #000000 0%, #36332e 60%, #4d4842 100%)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #d8d8d8">PARCEL ESTIMATE</div>
+<h2 style="font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -0.01em; max-width: 760px; text-wrap: balance">Get an estimate for your lot.</h2>
+<p style="font-size: 20px; color: #d8d8d8; max-width: 640px">Enter an address. We read the lot's buildable envelope, setbacks, height limits and terrain, then price the home that fits it.</p>
+<form style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; max-width: 760px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="addr" style="font-size: 14px; font-weight: 500">Property address</label>
+<input id="addr" type="text" placeholder="Street, city, zip" style="height: 52px; box-sizing: border-box; padding: 0 16px; font-size: 16px; font-family: inherit; color: #ffffff; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.26); border-radius: 4px">
+</div>
+<a href="https://form.typeform.com/to/fPFUU89i" style="height: 52px; line-height: 52px; padding: 0 32px; font-size: 14px; font-weight: 500; text-decoration: none; background: #ffffff; color: #000000; border-radius: 4px">Get my parcel estimate</a>
+<a href="https://form.typeform.com/to/fPFUU89i" style="height: 52px; line-height: 46px; padding: 0 28px; box-sizing: border-box; font-size: 14px; font-weight: 500; text-decoration: none; color: #ffffff; border: 3px solid #ffffff; border-radius: 4px">Book a consultation</a>
+</form>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; border: 1px solid rgba(255,255,255,0.26); border-radius: 12px; padding: 36px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #8a897e">FOR DEVELOPERS</div>
+<h2 style="font-size: 34px; line-height: 1.15">Build and sell.</h2>
+<p style="color: #a3a29a">The same model, run for a spec build: profit after 6% selling costs and 15 months of carry, at a cautious sale price taken from the lower quartile of newer-home sales.</p>
+<p style="font-size: 14px; color: #a3a29a">Estimates only, not investment advice.</p>
+</div>
+<div style="flex: 0 1 340px; min-width: 0; background: rgba(255,255,255,0.06); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 14px; color: #a3a29a">Redwood City 94062 · 3,200 sq ft</div>
+<div style="font-size: 40px; font-weight: 700; line-height: 1.05; color: {{ save }}">$107K</div>
+<div style="font-size: 15px">Profit on $3.95M all in, 3% of cost</div>
+<a href="/for-developers" style="padding-top: 12px; font-size: 14px; font-weight: 500">Tesseract for developers →</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-size: 34px; line-height: 1.15">How the numbers are built</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #a3a29a; max-width: 900px">
+<li>An area is a city, zip code and elementary school district together, so land, used and newer prices come from the same neighborhood.</li>
+<li>All in is land, the new home at the stated price per sq ft, site work ($80,000 with demolition on an older-home lot, $150,000 on an empty lot), a 10% contingency on build and site work, loan interest at 8% on the land, site work and half the build, property tax at 1.2% of land and insurance at 0.5% of build cost, carried for 12 months.</li>
+<li>The used price is the median sale of homes over 20 years old within 300 sq ft of the size shown, only where at least eight sold.</li>
+<li>The land price is the median sale of homes 50 years or older and under 1,500 sq ft on comparable lots.</li>
+<li>Home sizes follow what has sold in each area. City rules decide what fits on a specific lot.</li>
+</ul>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; font-size: 13px; color: #a3a29a">
+<div style="flex: 1 1 520px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 8px">
+<p>Market model by Tim Chong, REALTOR®, DRE #02244508, Keller Williams Bay Area Estates, DRE #01526679. Sales data from MLSListings, not guaranteed.</p>
+<p>Estimates only, not an appraisal or investment advice. Tim may receive a referral fee from Tesseract when he is not your agent.</p>
+</div>
+</footer>
+<dc-import name="SiteFooter" hint-size="100%,120px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"psf":{"editor":"range","default":450,"min":400,"max":550,"step":5,"unit":"$/sq ft","section":"Cost model"},"save":{"editor":"color","default":"#8fbf9a","options":["#8fbf9a","#a8c686","#7fbfb0"],"section":"Data colors"},"build":{"editor":"color","default":"#d09a6c","options":["#d09a6c","#c8a15a","#c98572"],"section":"Data colors"},"carry":{"editor":"color","default":"#7f9bb0","options":["#7f9bb0","#8e93b8","#8aa6a3"],"section":"Data colors"},"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const psf = Number(this.props.psf ?? 450);
+const budget = s.budget ?? 4;
+const tab = s.tab ?? 'used';
+const m = (v) => { const a = Math.abs(v); return a >= 1e6 ? '$' + (a / 1e6).toFixed(2) + 'M' : '$' + Math.round(a / 1e3) + 'K'; };
+const n = (v) => v.toLocaleString('en-US');
+const tabs = [['used', 'New steel vs. used home'], ['wood', 'Steel vs. wood, new build'], ['rebuild', 'Rebuild on your lot']].map(([id, label]) => ({
+label, on: tab === id, bg: tab === id ? '#ffffff' : 'transparent', fg: tab === id ? '#000000' : '#ffffff', pick: () => this.setState({ tab: id })
+}));
+const data = [
+{ id: '94402', city: 'San Mateo', zip: '94402', district: 'San Mateo-Foster City schools', sf: 3200, land: 2020000, used: 4445500 },
+{ id: '94010', city: 'Burlingame', zip: '94010', district: 'Burlingame schools', sf: 2800, land: 2210000, used: 4120000 },
+{ id: '94062', city: 'Redwood City', zip: '94062', district: 'Redwood City schools', sf: 3200, land: 1966000, used: 4030000 }
+];
+const cSave = this.props.save ?? '#8fbf9a', cBuild = this.props.build ?? '#d09a6c', cCarry = this.props.carry ?? '#7f9bb0';
+const colors = [['#d8d8d8', 1], [cBuild, 1], [cBuild, 0.7], [cBuild, 0.45], [cCarry, 1], [cCarry, 0.6]];
+const calc = data.map((d) => {
+const build = d.sf * psf, site = 80000, cont = 0.1 * (build + site);
+const interest = 0.08 * (d.land + site + build / 2), tax = 0.012 * d.land + 0.005 * build;
+const total = d.land + build + site + cont + interest + tax, save = d.used - total;
+const over = total > budget * 1e6, pct = Math.round(Math.abs(save) / d.used * 100);
+const max = Math.max(total, d.used);
+const vals = [['Land', d.land], ['Build, at $' + psf + ' per sq ft', build], ['Site work', site], ['Contingency', cont], ['Loan interest', interest], ['Tax and insurance', tax]];
+return Object.assign({}, d, { totalN: total, save, over, win: !over && save > 0,
+status: over ? 'Above this budget' : save > 0 ? 'Save ' + m(save) + ' · ' + pct + '% less than used' : m(save) + ' more than used',
+sub: d.district + ' · ' + n(d.sf) + ' sq ft · ' + m(total) + ' all in',
+sfLabel: n(d.sf), total: m(total), used: m(d.used),
+newW: (total / max * 100).toFixed(1) + '%', usedW: (d.used / max * 100).toFixed(1) + '%',
+verdict: save > 0 ? 'You save ' + m(save) + ', ' + pct + '% less than the used home.' : 'The new home costs ' + m(save) + ' more than the used one.',
+gapW: 'calc(' + (Math.max(save, 0) / max * 100).toFixed(1) + '% - 4px)', gapLabel: save / max > 0.09 ? m(save) : '',
+v1: save > 0 ? 'You save ' : 'The new home costs ', v2: save > 0 ? m(save) : m(save) + ' more', v3: save > 0 ? ', ' + pct + '% less than the used home.' : ' than the used one.',
+vColor: save > 0 ? cSave : '#ffffff', statusColor: over ? '#a3a29a' : save > 0 ? cSave : '#d8d8d8', dot: !over && save > 0 ? cSave : 'transparent',
+parts: vals.map(([label, v], i) => ({ label, value: m(v), w: (v / total * 100).toFixed(2) + '%', color: colors[i][0], op: colors[i][1] })) });
+}).sort((a, b) => b.save - a.save);
+const selId = s.sel ?? calc[0].id;
+const sel = calc.find((c) => c.id === selId) || calc[0];
+const areas = calc.map((c) => Object.assign({}, c, { on: c.id === sel.id, bg: c.id === sel.id ? '#1c1c15' : 'rgba(255,255,255,0.06)', border: c.id === sel.id ? '#ffffff' : 'rgba(255,255,255,0.12)', pick: () => this.setState({ sel: c.id }) }));
+const wins = calc.filter((c) => c.win).length;
+const rsf = s.rsf ?? 2400;
+const rBuild = rsf * psf, rSite = 80000, rCont = 0.1 * (rBuild + rSite), rInt = 0.08 * (rSite + rBuild / 2), rIns = 0.005 * rBuild;
+const rTotal = rBuild + rSite + rCont + rInt + rIns;
+const rb = { sfLabel: n(rsf), total: m(rTotal), parts: [
+['Home, at $' + psf + ' per sq ft, design and permits included', rBuild, cBuild, 1], ['Site work', rSite, cBuild, 0.7],
+['Contingency, 10%', rCont, cBuild, 0.45], ['Loan interest, 12 months', rInt, cCarry, 1], ['Insurance during the build', rIns, cCarry, 0.6]
+].map(([label, v, color, op]) => ({ label, value: m(v), w: (v / rTotal * 100).toFixed(2) + '%', color, op })) };
+const sizes = [1600, 2000, 2400, 2800, 3200].map((z) => ({ label: n(z) + ' sq ft', on: z === rsf, bg: z === rsf ? '#ffffff' : 'transparent', fg: z === rsf ? '#000000' : '#ffffff', pick: () => this.setState({ rsf: z }) }));
+return { tabs, isUsed: tab === 'used', isWood: tab === 'wood', isRebuild: tab === 'rebuild',
+budget, budgetLabel: '$' + Number(budget).toFixed(2) + 'M', psfLabel: '$' + psf,
+setBudget: (e) => this.setState({ budget: Number(e.target.value) }),
+save: cSave, build: cBuild, carry: cCarry, areas, sel, winLabel: wins === 1 ? '1 area' : wins + ' areas', rb, sizes };
+}
+}
+</script>
+</body>
+</html>
