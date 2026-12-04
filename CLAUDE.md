@@ -11,7 +11,7 @@ Static site, no build step, deployed by Vercel from `main`. Originally generated
 - Design tokens: `_ds/tesseract-design-system-*/` (colors, type, spacing). Images/video: `assets/site/`.
 
 ## Routes (vercel.json)
-`/` Home · `/climate-resilience` · `/integrated-development` · `/for-developers` · `/compare` (Compare.dc.html: new steel home vs. used; its cost model and sample area data are in the script block) · `/learn-more` (Process.dc.html) · `/about` · `/contact`.
+`/` Home · `/climate-resilience` · `/integrated-development` · `/for-developers` · `/compare` (Compare.dc.html: new steel home vs. used; its cost model and sample area data are in the script block; a test page, not linked from the nav and marked noindex) · `/learn-more` (Process.dc.html) · `/about` · `/contact`.
 Internal links use these clean URLs, not `*.dc.html`. Adding a page = new `.dc.html` + a rewrite in `vercel.json`.
 All routes are one level deep, so relative asset paths (`assets/...`) work; keep it that way or switch to absolute `/assets/...`.
 
