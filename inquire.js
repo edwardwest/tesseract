@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3tMpmjkaGqtlVN8q7GA9T-KnCJLNQ_Lgzz_y-AkKJHt8l__6hMHwsy8C346kIyk1DSA/exec';
   var TYPEFORM = 'https://form.typeform.com/to/fPFUU89i';
   var FONT = '"Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif';
 
