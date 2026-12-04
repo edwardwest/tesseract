@@ -49,6 +49,7 @@ function doPost(e) {
       clean(data.note, MAX.note),
       clean(data.page, MAX.page)
     ]);
+    sheet.getRange(sheet.getLastRow(), 1).setNumberFormat('yyyy-mm-dd hh:mm');
   } finally {
     lock.releaseLock();
   }
