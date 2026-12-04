@@ -4,7 +4,7 @@ Static site, no build step, deployed by Vercel from `main`. Originally generated
 
 ## How it works
 - Each page is a `*.dc.html` file. `support.js` (generated runtime — do not edit) loads React 18 + Babel from unpkg in the browser and renders the `<x-dc>` template.
-- `<helmet>` holds the page's `<title>`, meta tags and CSS.
+- `<helmet>` holds the page's `<title>`, meta tags and CSS. Link-preview crawlers (WhatsApp, iMessage, Slack, LinkedIn) and some search crawlers do not run JavaScript, so each page also repeats its title, description, Open Graph/Twitter tags and favicon links as static tags in the real `<head>`; keep the two in step. Share images are `assets/site/og-home.jpg` and `og-compare.jpg` (1200×630).
 - Template syntax: `{{ expr }}` bindings, `<sc-if value="{{ }}">`, `<sc-for list="{{ }}" as="x">`, `style-hover="..."`, and `<dc-import name="SiteHeader">` to include another component (fetched from `./<Name>.dc.html`).
 - Page data/logic lives in `<script type="text/x-dc" data-dc-script>`; it **must** define `class Component extends DCLogic { renderVals() { return {...}; } }`. An empty script block breaks the page — use `class Component extends DCLogic {}` if there's no logic.
 - Shared header/footer: `SiteHeader.dc.html`, `SiteFooter.dc.html`. Nav links are in SiteHeader's `links` array.
