@@ -9,7 +9,7 @@ Static site built from Design Components (`*.dc.html`). No build step.
 Old Webflow URLs (`/climate-resillience`, `/intergrated-development`) redirect permanently.
 
 ## Inquiry form
-"Inquire now" opens the existing Typeform (https://form.typeform.com/to/fPFUU89i), same as the current site.
+"Inquire now" opens a modal form (`inquire.js`) that saves each inquiry to the "Tesseract Website Inquiries" Google Sheet through an Apps Script web app. The links fall back to `mailto:connect@tesseract.city`.
 
 ## Deploy (Vercel)
 1. Push this folder (including `_ds/`, `assets/`, `support.js`) to `edwardwest/tesseract` on `main`.

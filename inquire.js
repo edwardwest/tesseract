@@ -1,16 +1,17 @@
 /* Inquiry modal for tesseract.city.
  *
- * Every "Inquire now" link on the site points at the Typeform below. When
- * ENDPOINT is set, this script opens a modal form instead and posts the answers
- * to a Google Apps Script web app, which appends a row to the inquiries Google
- * Sheet (see reference/inquiries-apps-script.gs). When ENDPOINT is empty, or
- * JavaScript fails, the links keep working as plain Typeform links.
+ * Every "Inquire now" link on the site is an <a data-inquire> whose href is a
+ * mailto: to EMAIL. This script opens a modal form instead and posts the
+ * answers to a Google Apps Script web app, which appends a row to the
+ * inquiries Google Sheet (see reference/inquiries-apps-script.gs). If
+ * JavaScript fails the links still open an email, and if a send fails the
+ * modal offers the same address.
  */
 (function () {
   'use strict';
 
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3tMpmjkaGqtlVN8q7GA9T-KnCJLNQ_Lgzz_y-AkKJHt8l__6hMHwsy8C346kIyk1DSA/exec';
-  var TYPEFORM = 'https://form.typeform.com/to/fPFUU89i';
+  var EMAIL = 'connect@tesseract.city';
   var FONT = '"Helvetica Neue", HelveticaNeue, Helvetica, Arial, sans-serif';
 
   function endpoint() { return window.TESSERACT_INQUIRE_URL || ENDPOINT; }
@@ -97,7 +98,7 @@
     function fail(message, withFallback) {
       status.textContent = message + ' ';
       if (withFallback) {
-        var a = el('a', { href: TYPEFORM, 'data-tq-fallback': '' }, 'color:#9a1c1c;text-decoration:underline;', 'Use our inquiry form instead.');
+        var a = el('a', { href: 'mailto:' + EMAIL }, 'color:#9a1c1c;text-decoration:underline;', 'Please email ' + EMAIL + '.');
         status.appendChild(a);
       }
       submit.disabled = false;
@@ -161,8 +162,8 @@
   document.addEventListener('click', function (e) {
     if (!endpoint()) return;
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target && e.target.closest ? e.target.closest('a[href*="form.typeform.com/to/fPFUU89i"]') : null;
-    if (!a || a.hasAttribute('data-tq-fallback')) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[data-inquire]') : null;
+    if (!a) return;
     e.preventDefault();
     var addr = document.getElementById('addr');
     var prefill = addr && addr.value.trim() && a.closest('#parcel') ? 'Parcel estimate for: ' + addr.value.trim() : '';
