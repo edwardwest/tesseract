@@ -16,7 +16,7 @@
       <a href="/" style="display:flex; align-items:center;" aria-label="Tesseract home"><img src="assets/site/logo-dark.svg" alt="Tesseract" style="height:31px; display:block;"></a>
       <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
         <nav style="display:flex; justify-content:center; align-items:center;">
-          <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
+          <sc-for list="{{ links }}" as="l" hint-placeholder-count="5">
             <a href="{{ l.href }}" style="color:#000; padding:12px 16px; font-weight:500; font-size:14px; line-height:1.45; text-decoration:none; white-space:nowrap;" style-hover="color:#5c5e62;">{{ l.label }}</a>
           </sc-for>
         </nav>
@@ -42,7 +42,7 @@
         <a href="/" style="display:flex; align-items:center;" aria-label="Tesseract home"><img src="{{ logoSrc }}" alt="Tesseract" style="height:31px; display:block;"></a>
         <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
           <nav style="display:flex; justify-content:center; align-items:center;">
-            <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
+            <sc-for list="{{ links }}" as="l" hint-placeholder-count="5">
               <a href="{{ l.href }}" style="color:{{ linkColor }}; padding:12px 16px; font-weight:500; font-size:14px; line-height:1.45; text-decoration:none; white-space:nowrap;" style-hover="opacity:0.75;">{{ l.label }}</a>
             </sc-for>
           </nav>
@@ -58,7 +58,7 @@
       </div>
       <sc-if value="{{ showDrawer }}" hint-placeholder-val="{{ false }}">
         <nav style="display:flex; flex-direction:column; align-items:center; gap:12px; background:#000; padding:2rem 1.25rem; margin-top:12px;">
-          <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
+          <sc-for list="{{ links }}" as="l" hint-placeholder-count="5">
             <a href="{{ l.href }}" style="color:#fff; padding:12px 16px; font-weight:500; font-size:16px; text-decoration:none;">{{ l.label }}</a>
           </sc-for>
         </nav>
@@ -104,7 +104,8 @@ class Component extends DCLogic {
         { label: 'Homes', href: '/' },
         { label: 'Climate Resilience', href: '/climate-resilience' },
         { label: 'Integrated Development', href: '/integrated-development' },
-        { label: 'For Developers', href: '/for-developers' }
+        { label: 'For Developers', href: '/for-developers' },
+        { label: 'About', href: '/about' }
       ]
     };
   }
