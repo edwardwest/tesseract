@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/tesseract-design-system-c0df645b-809a-456b-ad05-5fe17287e5fc/styles.css">
+</helmet>
+<section data-screen-label="Kohala slider" aria-roledescription="carousel" aria-label="Homes built with the Kohala building system" onPointerDown="{{ onDown }}" onPointerUp="{{ onUp }}" onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" style="position:relative; width:100%; height:100vh; min-height:600px; padding:15vh 0 12.5vh; background:#000; overflow:hidden; font-family:var(--font-sans); touch-action:pan-y; user-select:none;">
+  <sc-for list="{{ slides }}" as="s" hint-placeholder-count="6">
+    <img src="{{ s.src }}" alt="{{ s.alt }}" draggable="false" loading="{{ s.loading }}" aria-hidden="{{ s.hidden }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:10; opacity:{{ s.opacity }}; transform:scale({{ s.scale }}); transition:opacity 1.2s ease, transform 7s ease-out;">
+  </sc-for>
+  <div style="position:absolute; top:0; left:0; right:0; height:22%; z-index:15; opacity:0.5; background-image:linear-gradient(#000,rgba(0,0,0,0)); pointer-events:none;"></div>
+  <div style="position:absolute; bottom:0; left:0; right:0; height:60%; z-index:15; opacity:0.6; background-image:linear-gradient(rgba(0,0,0,0),#000); pointer-events:none;"></div>
+
+  <button type="button" onClick="{{ prev }}" aria-label="Previous image" style="position:absolute; left:clamp(8px,2vw,32px); top:50%; transform:translateY(-50%); z-index:30; width:48px; height:48px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.7); background:rgba(0,0,0,0.25); color:#fff; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;" style-hover="background:rgba(255,255,255,0.18);">‹</button>
+  <button type="button" onClick="{{ next }}" aria-label="Next image" style="position:absolute; right:clamp(8px,2vw,32px); top:50%; transform:translateY(-50%); z-index:30; width:48px; height:48px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.7); background:rgba(0,0,0,0.25); color:#fff; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;" style-hover="background:rgba(255,255,255,0.18);">›</button>
+
+  <div style="position:relative; z-index:20; height:100%; max-width:1440px; margin:0 auto; padding:0 1.5rem; display:flex; flex-direction:column; justify-content:flex-end; pointer-events:none;">
+    <div style="display:flex; flex-direction:column; align-items:center; gap:clamp(24px,3vw,40px); width:100%; max-width:1000px; margin:0 auto; text-align:center;">
+      <h2 style="margin:0; color:#fff; font-size:clamp(28px,3.4vw,40px); font-weight:500; line-height:1.25; text-wrap:balance;">We utilize the Kohala building system, enabling rapid assembly of fire and earthquake-resilient homes.</h2>
+      <div style="display:flex; gap:10px; pointer-events:auto;">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+          <button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.current }}" style="width:{{ d.width }}; height:8px; border-radius:4px; border:0; padding:0; background:{{ d.color }}; cursor:pointer; transition:width 0.3s ease, background 0.3s ease;"></button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;1280px&quot;,&quot;height&quot;:&quot;720px&quot;}}">
+class Component extends DCLogic {
+  // Slide photos and their alt text. Swap or reorder here.
+  images = [
+    { src: 'assets/site/slider-1.jpg', alt: 'Tesseract home among pine trees' },
+    { src: 'assets/site/slider-2.jpg', alt: 'Courtyard between two Tesseract home modules' },
+    { src: 'assets/site/slider-3.jpg', alt: 'Tesseract home at dusk with red rock cliffs behind' },
+    { src: 'assets/site/slider-4.jpg', alt: 'Tesseract home opening onto a garden and pool' },
+    { src: 'assets/site/slider-5.jpg', alt: 'Tesseract home with solar roof beside a lake' },
+    { src: 'assets/site/slider-6.jpg', alt: 'Tesseract home and studio in a meadow' }
+  ];
+  interval = 5000;
+  state = { i: 0, paused: false };
+  componentDidMount() {
+    this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.timer = setInterval(() => {
+      if (!this.state.paused && !this.reduced && !document.hidden) this.go(this.state.i + 1);
+    }, this.interval);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  go(n) {
+    const len = this.images.length;
+    this.setState({ i: ((n % len) + len) % len });
+  }
+  restartTimer() {
+    clearInterval(this.timer);
+    this.componentDidMount();
+  }
+  renderVals() {
+    const { i } = this.state;
+    return {
+      slides: this.images.map((img, k) => ({
+        ...img,
+        opacity: k === i ? 1 : 0,
+        scale: k === i ? 1.06 : 1,
+        hidden: k === i ? 'false' : 'true',
+        loading: k === 0 ? 'eager' : 'lazy'
+      })),
+      dots: this.images.map((img, k) => ({
+        go: () => { this.go(k); this.restartTimer(); },
+        label: 'Show image ' + (k + 1) + ' of ' + this.images.length,
+        current: k === i ? 'true' : 'false',
+        width: k === i ? '28px' : '8px',
+        color: k === i ? '#fff' : 'rgba(255,255,255,0.5)'
+      })),
+      prev: () => { this.go(i - 1); this.restartTimer(); },
+      next: () => { this.go(i + 1); this.restartTimer(); },
+      pause: () => this.setState({ paused: true }),
+      resume: () => this.setState({ paused: false }),
+      onDown: (e) => { this.startX = e.clientX; },
+      onUp: (e) => {
+        if (this.startX == null) return;
+        const dx = e.clientX - this.startX;
+        this.startX = null;
+        if (Math.abs(dx) > 50) { this.go(i + (dx < 0 ? 1 : -1)); this.restartTimer(); }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
