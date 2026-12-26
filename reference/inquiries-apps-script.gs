@@ -9,9 +9,14 @@
  *   Execute as: Me        Who has access: Anyone
  * After editing the code, use Deploy > Manage deployments > Edit > New version
  * so the same URL keeps working.
+ *
+ * Each inquiry is also emailed to the addresses in NOTIFY, sent from the
+ * account that owns the deployment, with Reply-To set to the visitor.
  */
 
 var SHEET_NAME = 'Inquiries';
+// Everyone here gets an email for each new inquiry (all in the To field).
+var NOTIFY = ['edward@tesseract.city', 'timur@tesseract.city'];
 var MAX = { name: 200, email: 200, phone: 60, note: 4000, page: 200 };
 
 function clean(value, max) {
@@ -53,7 +58,46 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+  notify(data);
   return reply({ ok: true });
+}
+
+// Email the team about a new inquiry. A failure here is logged but never
+// stops the inquiry being saved or the visitor seeing the thank-you message.
+function notify(data) {
+  try {
+    var t = function (v, max) { return String(v == null ? '' : v).trim().slice(0, max); };
+    var name = t(data.name, MAX.name), email = t(data.email, MAX.email);
+    var phone = t(data.phone, MAX.phone), note = t(data.note, MAX.note), page = t(data.page, MAX.page);
+    var body = [
+      'New inquiry from the Tesseract website',
+      '',
+      'Name:  ' + name,
+      'Email: ' + email,
+      'Phone: ' + (phone || '(not given)'),
+      'Page:  ' + (page || '(unknown)'),
+      '',
+      'Note:',
+      note || '(none)',
+      '',
+      'All inquiries: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+    ].join('\n');
+    MailApp.sendEmail({
+      to: NOTIFY.join(','),
+      replyTo: email,
+      name: 'Tesseract website',
+      subject: 'New website inquiry: ' + name,
+      body: body
+    });
+  } catch (err) {
+    console.error('Inquiry email failed: ' + err);
+  }
+}
+
+// Run this once from the editor (select it, click Run) to grant the email
+// permission and send a test message to everyone in NOTIFY.
+function testNotify() {
+  notify({ name: 'Test inquiry', email: 'connect@tesseract.city', phone: '', note: 'This is a test of the inquiry email.', page: '/test' });
 }
 
 function doGet() {
