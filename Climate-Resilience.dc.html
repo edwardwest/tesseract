@@ -70,7 +70,7 @@
     <div style="max-width:1440px; width:100%; margin:0 auto; padding:0 1.5rem; display:flex; flex-direction:column; justify-content:space-between; align-items:center; gap:48px;">
       <figure class="cr-fig" style="margin:0; width:100%; max-width:1320px;">
         <div class="cr-canvas" style="position:relative; width:100%;">
-          <img src="assets/site/cr-panel-layers.webp" alt="Exploded view of a Kohala wall panel, showing each layer from the exterior cladding to the interior board" class="cr-img" style="display:block; height:auto;">
+          <img src="assets/site/cr-panel-layers.webp" alt="Exploded view of a wall panel, showing each layer from the exterior cladding to the interior board" class="cr-img" style="display:block; height:auto;">
           <sc-for list="{{ callouts }}" as="c" hint-placeholder-count="9">
             <div class="cr-line" style="position:absolute; top:{{ c.top }}; left:{{ c.lineLeft }}; width:{{ c.lineWidth }}; height:1px; background:rgba(255,255,255,0.85); pointer-events:none;"></div>
             <div class="cr-dot" style="position:absolute; top:{{ c.top }}; left:{{ c.dotLeft }}; width:7px; height:7px; margin:-3px 0 0 -3px; border-radius:50%; background:#fff; box-shadow:0 0 0 2px rgba(0,0,0,0.5); pointer-events:none;"></div>
