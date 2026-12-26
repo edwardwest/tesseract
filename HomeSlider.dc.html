@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="_ds/tesseract-design-system-c0df645b-809a-456b-ad05-5fe17287e5fc/styles.css">
 </helmet>
 <section data-screen-label="Kohala slider" aria-roledescription="carousel" aria-label="Homes built with the Kohala building system" onPointerDown="{{ onDown }}" onPointerUp="{{ onUp }}" onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" style="position:relative; width:100%; height:100vh; min-height:600px; padding:15vh 0 12.5vh; background:#000; overflow:hidden; font-family:var(--font-sans); touch-action:pan-y; user-select:none;">
-  <sc-for list="{{ slides }}" as="s" hint-placeholder-count="6">
+  <sc-for list="{{ slides }}" as="s" hint-placeholder-count="11">
     <img src="{{ s.src }}" alt="{{ s.alt }}" draggable="false" loading="{{ s.loading }}" aria-hidden="{{ s.hidden }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:10; opacity:{{ s.opacity }}; transform:scale({{ s.scale }}); transition:opacity 1.2s ease, transform 7s ease-out;">
   </sc-for>
   <div style="position:absolute; top:0; left:0; right:0; height:22%; z-index:15; opacity:0.5; background-image:linear-gradient(#000,rgba(0,0,0,0)); pointer-events:none;"></div>
@@ -24,7 +24,7 @@
     <div style="display:flex; flex-direction:column; align-items:center; gap:clamp(24px,3vw,40px); width:100%; max-width:1000px; margin:0 auto; text-align:center;">
       <h2 style="margin:0; color:#fff; font-size:clamp(28px,3.4vw,40px); font-weight:500; line-height:1.25; text-wrap:balance;">We utilize the Kohala building system, enabling rapid assembly of fire and earthquake-resilient homes.</h2>
       <div style="display:flex; gap:10px; pointer-events:auto;">
-        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="11">
           <button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.current }}" style="width:{{ d.width }}; height:8px; border-radius:4px; border:0; padding:0; background:{{ d.color }}; cursor:pointer; transition:width 0.3s ease, background 0.3s ease;"></button>
         </sc-for>
       </div>
@@ -36,12 +36,17 @@
 class Component extends DCLogic {
   // Slide photos and their alt text. Swap or reorder here.
   images = [
-    { src: 'assets/site/slider-1.jpg', alt: 'Tesseract home among pine trees' },
-    { src: 'assets/site/slider-2.jpg', alt: 'Courtyard between two Tesseract home modules' },
-    { src: 'assets/site/slider-3.jpg', alt: 'Tesseract home at dusk with red rock cliffs behind' },
-    { src: 'assets/site/slider-4.jpg', alt: 'Tesseract home opening onto a garden and pool' },
-    { src: 'assets/site/slider-5.jpg', alt: 'Tesseract home with solar roof beside a lake' },
-    { src: 'assets/site/slider-6.jpg', alt: 'Tesseract home and studio in a meadow' }
+    { src: 'assets/site/871-oreo-03.jpg', alt: 'Two-story home with glass walls, stone piers and a pool, in daylight' },
+    { src: 'assets/site/871-oreo-12.jpg', alt: 'The home lit up at night above the pool and fire pit' },
+    { src: 'assets/site/871-oreo-04.jpg', alt: 'Side view of the home with cantilevered wood soffits and stone walls' },
+    { src: 'assets/site/871-oreo-01n.jpg', alt: 'Street entrance of the home at dusk, with lit stone walls' },
+    { src: 'assets/site/871-oreo-05.jpg', alt: 'Aerial view of the home, its roofs and the pool terrace' },
+    { src: 'assets/site/871-oreo-07.jpg', alt: 'Living room with floor-to-ceiling windows and mountain views' },
+    { src: 'assets/site/871-oreo-06.jpg', alt: 'Double-height living room with a stone fireplace wall' },
+    { src: 'assets/site/871-oreo-08.jpg', alt: 'Kitchen island and dining table under a wood ceiling' },
+    { src: 'assets/site/871-oreo-11.jpg', alt: 'Bedroom with a fireplace and glass wall onto the pool' },
+    { src: 'assets/site/871-oreo-09.jpg', alt: 'Stairwell between wood and stone walls with clerestory windows' },
+    { src: 'assets/site/871-oreo-10.jpg', alt: 'Living room at night facing a lit courtyard tree' }
   ];
   interval = 5000;
   state = { i: 0, paused: false };
