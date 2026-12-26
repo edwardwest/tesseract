@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="_ds/tesseract-design-system-c0df645b-809a-456b-ad05-5fe17287e5fc/styles.css">
 </helmet>
 <section data-screen-label="Kohala slider" aria-roledescription="carousel" aria-label="Photos of a Tesseract home" onPointerDown="{{ onDown }}" onPointerUp="{{ onUp }}" onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" style="position:relative; width:100%; height:100vh; min-height:600px; padding:15vh 0 12.5vh; background:#000; overflow:hidden; font-family:var(--font-sans); touch-action:pan-y; user-select:none;">
-  <sc-for list="{{ slides }}" as="s" hint-placeholder-count="11">
+  <sc-for list="{{ slides }}" as="s" hint-placeholder-count="10">
     <img src="{{ s.src }}" alt="{{ s.alt }}" draggable="false" loading="{{ s.loading }}" aria-hidden="{{ s.hidden }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:10; opacity:{{ s.opacity }}; transition:opacity 1.2s ease;">
   </sc-for>
   <div style="position:absolute; top:0; left:0; right:0; height:22%; z-index:15; opacity:0.5; background-image:linear-gradient(#000,rgba(0,0,0,0)); pointer-events:none;"></div>
@@ -23,7 +23,7 @@
   <div style="position:relative; z-index:20; height:100%; max-width:1440px; margin:0 auto; padding:0 1.5rem; display:flex; flex-direction:column; justify-content:flex-end; pointer-events:none;">
     <div style="display:flex; flex-direction:column; align-items:center; gap:clamp(24px,3vw,40px); width:100%; max-width:1000px; margin:0 auto; text-align:center;">
       <div style="display:flex; gap:10px; pointer-events:auto;">
-        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="11">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="10">
           <button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.current }}" style="width:{{ d.width }}; height:8px; border-radius:4px; border:0; padding:0; background:{{ d.color }}; box-shadow:0 0 6px rgba(0,0,0,0.6); cursor:pointer; transition:width 0.3s ease, background 0.3s ease;"></button>
         </sc-for>
       </div>
@@ -44,8 +44,7 @@ class Component extends DCLogic {
     { src: 'assets/site/871-oreo-06.jpg', alt: 'Double-height living room with a stone fireplace wall' },
     { src: 'assets/site/871-oreo-08.jpg', alt: 'Kitchen island and dining table under a wood ceiling' },
     { src: 'assets/site/871-oreo-11.jpg', alt: 'Bedroom with a fireplace and glass wall onto the pool' },
-    { src: 'assets/site/871-oreo-09.jpg', alt: 'Stairwell between wood and stone walls with clerestory windows' },
-    { src: 'assets/site/871-oreo-10.jpg', alt: 'Living room at night facing a lit courtyard tree' }
+    { src: 'assets/site/871-oreo-09.jpg', alt: 'Stairwell between wood and stone walls with clerestory windows' }
   ];
   interval = 5000;
   state = { i: 0, paused: false };

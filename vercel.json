@@ -7,6 +7,7 @@
     { "source": "/for-developers", "destination": "/For-Developers.dc.html" },
     { "source": "/compare", "destination": "/Compare.dc.html" },
     { "source": "/learn-more", "destination": "/Process.dc.html" },
+    { "source": "/technology", "destination": "/Technology.dc.html" },
     { "source": "/about", "destination": "/About.dc.html" },
     { "source": "/contact", "destination": "/Contact.dc.html" }
   ],

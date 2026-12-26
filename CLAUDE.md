@@ -7,11 +7,12 @@ Static site, no build step, deployed by Vercel from `main`. Originally generated
 - `<helmet>` holds the page's `<title>`, meta tags and CSS. Link-preview crawlers (WhatsApp, iMessage, Slack, LinkedIn) and some search crawlers do not run JavaScript, so each page also repeats its title, description, Open Graph/Twitter tags and favicon links as static tags in the real `<head>`; keep the two in step. Share images are `assets/site/og-home.jpg` and `og-compare.jpg` (1200×630).
 - Template syntax: `{{ expr }}` bindings, `<sc-if value="{{ }}">`, `<sc-for list="{{ }}" as="x">`, `style-hover="..."`, and `<dc-import name="SiteHeader">` to include another component (fetched from `./<Name>.dc.html`).
 - Page data/logic lives in `<script type="text/x-dc" data-dc-script>`; it **must** define `class Component extends DCLogic { renderVals() { return {...}; } }`. An empty script block breaks the page — use `class Component extends DCLogic {}` if there's no logic.
-- Shared header/footer: `SiteHeader.dc.html`, `SiteFooter.dc.html`. Nav links are in SiteHeader's `links` array.
+- Shared header/footer: `SiteHeader.dc.html`, `SiteFooter.dc.html`. Nav links are in SiteHeader's `links` array; the full nav shows above 1099px wide and the ☰ menu below that (six links don't fit next to the logo any narrower).
+- Homepage photo slider: `HomeSlider.dc.html`, imported on Home under the hero. Its photos and alt text are the `images` list in its script block (871 Oreo project photos, `assets/site/871-oreo-*.jpg`).
 - Design tokens: `_ds/tesseract-design-system-*/` (colors, type, spacing). Images/video: `assets/site/`.
 
 ## Routes (vercel.json)
-`/` Home · `/climate-resilience` · `/integrated-development` · `/for-developers` · `/compare` (Compare.dc.html: new steel home vs. used; its cost model and sample area data are in the script block; a test page, not linked from the nav and marked noindex) · `/learn-more` (Process.dc.html) · `/about` · `/contact`.
+`/` Home · `/climate-resilience` · `/integrated-development` · `/for-developers` · `/compare` (Compare.dc.html: new steel home vs. used; its cost model and sample area data are in the script block; a test page, not linked from the nav and marked noindex) · `/learn-more` (Process.dc.html) · `/technology` (Technology.dc.html: the Kohala video panel) · `/about` · `/contact`.
 Internal links use these clean URLs, not `*.dc.html`. Adding a page = new `.dc.html` + a rewrite in `vercel.json`.
 All routes are one level deep, so relative asset paths (`assets/...`) work; keep it that way or switch to absolute `/assets/...`.
 
